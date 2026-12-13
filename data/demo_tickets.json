@@ -1,0 +1,10 @@
+[
+  {"external_key": "demo-jira-grant", "email": "arjun.shah@example.com", "body": "I need access to the finance Jira project"},
+  {"external_key": "demo-aws-approval", "email": "meera.nair@example.com", "body": "Please grant me AWS production admin"},
+  {"external_key": "demo-payroll-deny", "email": "ananya.iyer@example.com", "body": "Can I get payroll access?"},
+  {"external_key": "demo-vpn-sev2", "email": "rahul.menon@example.com", "body": "VPN keeps dropping since this morning"},
+  {"external_key": "demo-vpn-sev1", "email": "vikram.rao@example.com", "body": "The VPN is a complete outage. All users are down."},
+  {"external_key": "demo-mfa", "email": "lena.hoffman@example.com", "body": "How do I reset my MFA?"},
+  {"external_key": "demo-ssh", "email": "owen.brooks@example.com", "body": "How do I add an SSH key to GitHub?"},
+  {"external_key": "demo-wifi", "email": "divya.pillai@example.com", "body": "My laptop is sometimes slow to join wifi"}
+]

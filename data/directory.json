@@ -1,0 +1,92 @@
+{
+  "roles": [
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "entitlements": ["jira-eng", "vpn-standard", "github-eng-write", "slack-eng", "aws-read", "zoom"]
+    },
+    {
+      "id": "senior-engineer",
+      "name": "Senior engineer",
+      "entitlements": ["jira-eng", "vpn-standard", "github-eng-write", "slack-eng", "aws-read", "zoom", "prod-db-read", "pagerduty-oncall"]
+    },
+    {
+      "id": "eng-manager",
+      "name": "Engineering manager",
+      "entitlements": ["jira-eng", "vpn-standard", "github-eng-write", "slack-eng", "aws-read", "zoom", "prod-db-read", "pagerduty-oncall", "github-admin", "aws-prod-admin"]
+    },
+    {
+      "id": "finance-analyst",
+      "name": "Finance analyst",
+      "entitlements": ["jira-finance", "vpn-standard", "slack-general", "zoom"]
+    },
+    {
+      "id": "finance-manager",
+      "name": "Finance manager",
+      "entitlements": ["jira-finance", "vpn-standard", "slack-general", "zoom", "payroll-read"]
+    },
+    {
+      "id": "it-support",
+      "name": "IT support",
+      "entitlements": ["jira-it", "vpn-standard", "vpn-admin", "slack-general", "zoom"]
+    },
+    {
+      "id": "it-admin",
+      "name": "IT admin",
+      "entitlements": ["jira-it", "vpn-standard", "vpn-admin", "slack-general", "zoom", "aws-prod-admin", "okta-admin", "github-admin", "prod-db-read"]
+    },
+    {
+      "id": "sales-rep",
+      "name": "Sales",
+      "entitlements": ["salesforce-sales", "vpn-standard", "slack-general", "zoom"]
+    },
+    {
+      "id": "people-ops",
+      "name": "People operations",
+      "entitlements": ["payroll-read", "slack-general", "vpn-standard", "zoom"]
+    },
+    {
+      "id": "support-agent",
+      "name": "Support agent",
+      "entitlements": ["jira-support", "vpn-standard", "slack-general", "zoom"]
+    }
+  ],
+  "entitlements": [
+    {"key": "jira-eng", "system": "Jira", "name": "Engineering project", "privileged": false, "description": "Membership of the engineering Jira project."},
+    {"key": "jira-finance", "system": "Jira", "name": "Finance project", "privileged": false, "description": "Membership of the finance Jira project."},
+    {"key": "jira-it", "system": "Jira", "name": "IT project", "privileged": false, "description": "Membership of the IT Jira project."},
+    {"key": "jira-support", "system": "Jira", "name": "Support project", "privileged": false, "description": "Membership of the support Jira project."},
+    {"key": "vpn-standard", "system": "VPN", "name": "Standard VPN", "privileged": false, "description": "The normal remote-access profile."},
+    {"key": "vpn-admin", "system": "VPN", "name": "VPN admin console", "privileged": true, "description": "Administer VPN profiles and sessions."},
+    {"key": "github-eng-write", "system": "GitHub", "name": "Engineering repositories", "privileged": false, "description": "Write access to engineering repositories."},
+    {"key": "github-admin", "system": "GitHub", "name": "Organization admin", "privileged": true, "description": "Owner rights on the GitHub organization."},
+    {"key": "aws-read", "system": "AWS", "name": "Read-only console", "privileged": false, "description": "View the AWS console without changing resources."},
+    {"key": "aws-prod-admin", "system": "AWS", "name": "Production administrator", "privileged": true, "description": "Administrator in the production account."},
+    {"key": "salesforce-sales", "system": "Salesforce", "name": "Sales application", "privileged": false, "description": "The sales app in Salesforce."},
+    {"key": "payroll-read", "system": "Payroll", "name": "Payroll read", "privileged": true, "description": "Read payroll records."},
+    {"key": "prod-db-read", "system": "Database", "name": "Production database read", "privileged": true, "description": "Read-only login on the production database."},
+    {"key": "slack-eng", "system": "Slack", "name": "Engineering channels", "privileged": false, "description": "The engineering Slack channels."},
+    {"key": "slack-general", "system": "Slack", "name": "Company workspace", "privileged": false, "description": "The company Slack workspace."},
+    {"key": "zoom", "system": "Zoom", "name": "Licensed account", "privileged": false, "description": "A licensed Zoom account."},
+    {"key": "okta-admin", "system": "Okta", "name": "Directory admin", "privileged": true, "description": "Administer users and MFA in Okta."},
+    {"key": "pagerduty-oncall", "system": "PagerDuty", "name": "On-call admin", "privileged": true, "description": "Edit on-call schedules."}
+  ],
+  "employees": [
+    {"email": "ananya.iyer@example.com", "name": "Ananya Iyer", "department": "engineering", "role": "engineer"},
+    {"email": "rahul.menon@example.com", "name": "Rahul Menon", "department": "engineering", "role": "senior-engineer"},
+    {"email": "meera.nair@example.com", "name": "Meera Nair", "department": "engineering", "role": "eng-manager"},
+    {"email": "fatima.khan@example.com", "name": "Fatima Khan", "department": "engineering", "role": "senior-engineer"},
+    {"email": "divya.pillai@example.com", "name": "Divya Pillai", "department": "engineering", "role": "engineer"},
+    {"email": "arjun.shah@example.com", "name": "Arjun Shah", "department": "finance", "role": "finance-analyst"},
+    {"email": "priya.desai@example.com", "name": "Priya Desai", "department": "finance", "role": "finance-manager"},
+    {"email": "sameer.qureshi@example.com", "name": "Sameer Qureshi", "department": "finance", "role": "finance-analyst"},
+    {"email": "vikram.rao@example.com", "name": "Vikram Rao", "department": "it", "role": "it-support"},
+    {"email": "neha.kapoor@example.com", "name": "Neha Kapoor", "department": "it", "role": "it-admin"},
+    {"email": "hannah.cole@example.com", "name": "Hannah Cole", "department": "it", "role": "it-support"},
+    {"email": "kabir.joshi@example.com", "name": "Kabir Joshi", "department": "sales", "role": "sales-rep"},
+    {"email": "rohan.bose@example.com", "name": "Rohan Bose", "department": "sales", "role": "sales-rep"},
+    {"email": "lena.hoffman@example.com", "name": "Lena Hoffman", "department": "people", "role": "people-ops"},
+    {"email": "grace.okonkwo@example.com", "name": "Grace Okonkwo", "department": "people", "role": "people-ops"},
+    {"email": "owen.brooks@example.com", "name": "Owen Brooks", "department": "support", "role": "support-agent"}
+  ]
+}
