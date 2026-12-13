@@ -1,0 +1,51 @@
+[project]
+name = "foreman"
+version = "0.1.0"
+description = "Multi-agent IT service desk"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Sam Abishekraj D" }]
+dependencies = [
+  "celery[redis]>=5.4,<6",
+  "chromadb>=1.5,<2",
+  "fastapi>=0.115",
+  "httpx>=0.27",
+  "langgraph>=1.3,<2",
+  "langgraph-checkpoint-postgres>=3,<4",
+  "psycopg[binary]>=3.2",
+  "pydantic-settings>=2.6",
+  "pydantic>=2.10,<3",
+  "redis>=5",
+  "sqlalchemy>=2.0,<3",
+  "streamlit>=1.40,<2",
+  "uvicorn[standard]>=0.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["foreman*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["foreman", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["foreman", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
