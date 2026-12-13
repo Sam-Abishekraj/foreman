@@ -52,7 +52,7 @@ Checkpoints are in Postgres, so the API process that resumes a ticket does not n
 docker compose up --build
 ```
 
-The UI is http://localhost:8501 and the API is http://localhost:8000/docs. The first build downloads the embedding model into the image. Postgres, Redis, the API, a one-shot seed, the worker, and the UI come up after that. Memory limits in the compose file sit around 3 GB, under an 8 GB machine.
+The UI is http://localhost:8501 and the API is http://localhost:8000/docs. The first build downloads the embedding model into the image. Postgres, Redis, the API, a one-shot seed, the worker, and the UI come up after that. Memory limits in the compose file add up to about 4 GB, under an 8 GB machine.
 
 Copy `.env.example` if you want to point the host processes at something else. `LLM_PROVIDER` is `mock`, `groq`, or `ollama`. Groq needs `GROQ_API_KEY`. Ollama needs a daemon at `OLLAMA_BASE_URL` and a pulled model. Neither is started by Compose.
 
