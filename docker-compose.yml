@@ -1,0 +1,113 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: foreman
+      POSTGRES_PASSWORD: foreman
+      POSTGRES_DB: foreman
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=40"]
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foreman -d foreman"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 96m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build: .
+    command: ["uvicorn", "foreman.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://foreman:foreman@postgres:5432/foreman
+      REDIS_URL: redis://redis:6379/0
+      LLM_PROVIDER: mock
+      EMBEDDING_BACKEND: onnx
+      CHROMA_PATH: /data/chroma
+      DEMO_SEED: "false"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    ports:
+      - "8000:8000"
+    mem_limit: 512m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  seed:
+    build: .
+    command: ["python", "-m", "foreman.demo"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://foreman:foreman@postgres:5432/foreman
+      REDIS_URL: redis://redis:6379/0
+      LLM_PROVIDER: mock
+      EMBEDDING_BACKEND: onnx
+      CHROMA_PATH: /data/chroma
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma:/data/chroma
+    mem_limit: 1280m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  worker:
+    build: .
+    command: ["celery", "-A", "foreman.worker.celery_app:celery_app", "worker", "--loglevel=info", "--concurrency=1"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://foreman:foreman@postgres:5432/foreman
+      REDIS_URL: redis://redis:6379/0
+      LLM_PROVIDER: mock
+      EMBEDDING_BACKEND: onnx
+      CHROMA_PATH: /data/chroma
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma:/data/chroma
+    mem_limit: 1280m
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "foreman/ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
+    environment:
+      API_URL: http://api:8000
+      LLM_PROVIDER: mock
+      EMBEDDING_BACKEND: hash
+    ports:
+      - "8501:8501"
+    mem_limit: 512m
+    depends_on:
+      api:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  chroma:

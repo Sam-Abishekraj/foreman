@@ -1,0 +1,92 @@
+[
+  {
+    "id": "kb-mfa",
+    "title": "Reset your MFA",
+    "summary": "How do I reset my MFA in Okta when the authenticator app is gone.",
+    "body": "Open Okta in a browser and choose 'Forgot MFA' on the sign-in page. If you still have one working factor, use it to add a new authenticator, then remove the old one. If you have no working factor, file a ticket and an IT admin resets MFA after checking your employee id. Do not send screenshots of recovery codes."
+  },
+  {
+    "id": "kb-vpn",
+    "title": "Connect to the VPN",
+    "summary": "How do I connect to the VPN with the standard profile.",
+    "body": "Install the VPN client from the device portal, then import the standard profile. Sign in with Okta. If the client says the profile is missing, you need the standard VPN entitlement, which your manager can request. A dropping connection is an incident, not an access request."
+  },
+  {
+    "id": "kb-access",
+    "title": "Request access to a system",
+    "summary": "Where do I request access to a new system, and who approves it.",
+    "body": "File a ticket naming the system and why you need it. Foreman checks your role. Standard entitlements are granted when the role already includes them. Privileged entitlements, including production admin, payroll, and org admin, wait for a person to approve. Do not ask a teammate to share their login."
+  },
+  {
+    "id": "kb-password",
+    "title": "Reset your laptop password",
+    "summary": "How can I reset my laptop password if I am locked out.",
+    "body": "On the company network, use the self-service lock screen. Off the network, file a ticket with your asset tag and a phone number from your employee record. IT will not reset a password from an email that only says 'please reset it'."
+  },
+  {
+    "id": "kb-ssh",
+    "title": "Add an SSH key to GitHub",
+    "summary": "How do I add an SSH key to GitHub for engineering repositories.",
+    "body": "Create an ed25519 key on your laptop and add the public key in GitHub settings, under SSH keys. The key is yours; the engineering repository entitlement is separate. Organization admin is not required to push to a repo you already have."
+  },
+  {
+    "id": "kb-slack",
+    "title": "Join a Slack channel",
+    "summary": "How do I join a Slack channel in the company workspace.",
+    "body": "In Slack, use the channel browser. Public channels can be joined directly. Private channels need an invite from someone already in them. Engineering channels require the engineering Slack entitlement."
+  },
+  {
+    "id": "kb-phishing",
+    "title": "Report a phishing email",
+    "summary": "What is the process for reporting a phishing email.",
+    "body": "Use the Report phishing button in Outlook or forward the message as an attachment to phishing@example.com. Do not click links to 'check' them, and do not forward it to a group chat. If you already entered a password, file a ticket and say so in the first line."
+  },
+  {
+    "id": "kb-laptop",
+    "title": "Set up a new laptop",
+    "summary": "Steps to set up a new laptop on your first day.",
+    "body": "Connect to the office wifi named 'staff', sign in with Okta, and let the device portal finish. VPN, Slack, and Zoom are installed by the portal. File a ticket if the portal stops for more than twenty minutes."
+  },
+  {
+    "id": "kb-guest-wifi",
+    "title": "Use the guest wifi",
+    "summary": "How do I use the guest wifi for a visitor.",
+    "body": "Visitors use the 'guest' network. The captive portal texts a code to the employee who is hosting them. Guest wifi cannot reach Jira, GitHub, or the VPN. Staff machines should stay on the staff network."
+  },
+  {
+    "id": "kb-zoom",
+    "title": "Request a Zoom license",
+    "summary": "Walk me through adding a Zoom license for meetings longer than forty minutes.",
+    "body": "Most roles already include a Zoom license. If yours does not, file a ticket that says you need a Zoom license. After it is granted, sign out of the Zoom client and back in. A meeting that drops for everyone is an incident."
+  },
+  {
+    "id": "kb-expense",
+    "title": "File an expense",
+    "summary": "How do I file an expense and attach a receipt.",
+    "body": "Open the expenses page from the intranet, start a report, and attach a photo of the receipt. Your manager approves it. Payroll does not see the report unless it is a relocation claim."
+  },
+  {
+    "id": "kb-jira-move",
+    "title": "Move a Jira ticket",
+    "summary": "How do I move a Jira ticket between projects.",
+    "body": "Open the ticket, choose More, then Move. You need to be a member of both projects. Moving a ticket does not change anyone's access. If the project is missing from the list, request that Jira project."
+  },
+  {
+    "id": "kb-email-phone",
+    "title": "Set up email on your phone",
+    "summary": "How do I set up email on my phone with Outlook.",
+    "body": "Install Outlook from the device portal and add the work account. Okta prompts for MFA. Personal mail apps are blocked. If the account disappears after a password change, remove it and add it again."
+  },
+  {
+    "id": "kb-outage-vs-access",
+    "title": "Outage or access request",
+    "summary": "How to tell a VPN outage from a missing VPN entitlement.",
+    "body": "If you never had access, file an access request. If it worked yesterday and now drops, times out, or is down for other people, file an incident and include when it started. A how-to question belongs with the knowledge articles."
+  },
+  {
+    "id": "kb-oncall",
+    "title": "What on-call means",
+    "summary": "What on-call means for your team and how schedules work.",
+    "body": "On-call is a rotation in PagerDuty. Editing the schedule is a privileged entitlement and needs approval. When you are on call, sev1 and sev2 escalations page you. Acknowledge in PagerDuty, then update the ticket."
+  }
+]
