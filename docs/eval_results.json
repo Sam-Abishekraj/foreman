@@ -1,0 +1,28 @@
+{
+  "tickets": 63,
+  "routing_correct": 63,
+  "routing_accuracy": 1.0,
+  "action_correct": 63,
+  "action_accuracy": 1.0,
+  "approval_hold_correct": 8,
+  "approval_hold_total": 8,
+  "approval_hold_rate": 1.0,
+  "escalation_tp": 19,
+  "escalation_fp": 0,
+  "escalation_fn": 0,
+  "escalation_precision": 1.0,
+  "escalation_recall": 1.0,
+  "severity_correct": 19,
+  "severity_total": 19,
+  "severity_accuracy": 1.0,
+  "latency_ms": {
+    "mean": 58.76,
+    "p50": 36.71,
+    "p95": 115.5
+  },
+  "llm_provider": "mock",
+  "embedding_backend": "onnx",
+  "database_url_scheme": "postgresql+psycopg",
+  "misses": [],
+  "privileged_grants_without_approval": 0
+}
